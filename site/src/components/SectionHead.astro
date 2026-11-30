@@ -9,7 +9,7 @@ const { eyebrow, title } = Astro.props;
 
 <div class="head">
   {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-  <h2>{title}</h2>
+  <h2 class="prompt">{title}</h2>
   <slot />
 </div>
 
@@ -24,7 +24,7 @@ const { eyebrow, title } = Astro.props;
 
   h2 {
     margin-top: 6px;
-    font-size: 28px;
+    font-size: 26px;
   }
 
   .head :global(p:not(.eyebrow)) {

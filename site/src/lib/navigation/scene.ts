@@ -19,6 +19,7 @@ export interface SceneColors {
 export interface NavScene {
   showRun(run: VoRun): void;
   showPose(index: number): void;
+  setColors(colors: SceneColors): void;
   resize(): void;
   dispose(): void;
 }
@@ -33,7 +34,8 @@ const FRUSTUM = [
 ] as const;
 const FRUSTUM_EDGES = [0, 1, 0, 2, 0, 3, 0, 4, 1, 2, 2, 3, 3, 4, 4, 1];
 
-export function createScene(canvas: HTMLCanvasElement, doc: NavigationDoc, colors: SceneColors): NavScene {
+export function createScene(canvas: HTMLCanvasElement, doc: NavigationDoc, initial: SceneColors): NavScene {
+  let colors = initial;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   const scene = new THREE.Scene();
@@ -48,13 +50,20 @@ export function createScene(canvas: HTMLCanvasElement, doc: NavigationDoc, color
   controls.target.copy(center);
   controls.enableDamping = true;
 
-  const grid = new THREE.GridHelper(2, 20, colors.grid, colors.grid);
-  grid.position.set(center.x, Math.min(...gtPoints.map((p) => p.y)) - 0.05, center.z);
+  const floor = Math.min(...gtPoints.map((p) => p.y)) - 0.05;
+  // the helper bakes its colour into the geometry, so a new theme gets a new grid
+  const makeGrid = () => {
+    const g = new THREE.GridHelper(2, 20, colors.grid, colors.grid);
+    g.position.set(center.x, floor, center.z);
+    return g;
+  };
+  let grid = makeGrid();
   scene.add(grid);
 
   const line = (points: THREE.Vector3[], color: string) =>
     new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), new THREE.LineBasicMaterial({ color }));
-  scene.add(line(gtPoints, colors.gt));
+  const gtPath = line(gtPoints, colors.gt);
+  scene.add(gtPath);
 
   // VO path with a colour per status: one vertex colour per pose
   const vo = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ vertexColors: true }));
@@ -114,6 +123,19 @@ export function createScene(canvas: HTMLCanvasElement, doc: NavigationDoc, color
     marker.position.copy(gt);
   }
 
+  function setColors(c: SceneColors): void {
+    colors = c;
+    scene.remove(grid);
+    grid.dispose();
+    grid = makeGrid();
+    scene.add(grid);
+    gtPath.material.color.set(c.gt);
+    frustum.material.color.set(c.camera);
+    error.material.color.set(c.error);
+    marker.material.color.set(c.gt);
+    if (run) showRun(run);
+  }
+
   function resize(): void {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
@@ -135,6 +157,7 @@ export function createScene(canvas: HTMLCanvasElement, doc: NavigationDoc, color
   return {
     showRun,
     showPose,
+    setColors,
     resize,
     dispose() {
       stopped = true;

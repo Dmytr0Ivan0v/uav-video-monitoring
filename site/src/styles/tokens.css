@@ -1,23 +1,27 @@
-/* One dark look on purpose: the site reads as an operator ground station. */
+/* Dark by default: the page reads as an operator console. The light theme is a choice the visitor makes.
+   The palette is shared with devspace.pp.ua, the portfolio this project belongs to. */
 :root {
   color-scheme: dark;
 
-  --bg: #0d1217;
-  --panel: #141b22;
-  --panel-2: #1a232c;
-  --line: #263240;
-  --fg: #dde5ec;
-  --muted: #8a99a8;
-  --faint: #7d8c9b; /* 4.5:1 on --panel-2, the lightest background */
-  --accent: #8fc7ff;
-  --on-accent: #0b1420;
+  --bg: #0a0e13;
+  --panel: #10161d;
+  --panel-2: #151d26;
+  --line: #222d39;
+  --fg: #e2e8ee;
+  --muted: #8d9aa7;
+  --faint: #8394a5; /* 4.5:1 on --panel-2, the lightest background */
+  --accent: #5af2a5;
+  --accent-2: #7cc8ff;
+  --on-accent: #06140d;
+  --glow: rgba(90, 242, 165, 0.14);
+  --grid: rgba(124, 200, 255, 0.05);
 
   /* stream status */
   --ok: #46c28e;
   --drop: #edb24a;
   --frozen: #ef5b57;
 
-  /* detector classes */
+  /* detector classes: drawn over video frames, so the same in both themes */
   --c-person: #ff77b0;
   --c-car: #49c6e5;
   --c-heavy: #f4d35e;
@@ -26,16 +30,43 @@
   /* pipeline stages */
   --s-decode: #5b6b7c;
   --s-prepost: #7f95ab;
-  --s-infer: #8fc7ff;
+  --s-infer: #7cc8ff;
   --s-track: #c3a6f0;
 
   --gt: rgba(255, 255, 255, 0.85);
 
-  --f-display: 'Fira Sans Condensed', 'Arial Narrow', 'Segoe UI', sans-serif;
+  --f-display: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  --radius: 4px;
+  --radius: 6px;
   --wrap: 1240px;
   --gutter: 16px;
+}
+
+/* text colours keep 4.5:1 on --panel-2 */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --panel-2: #eef2f5;
+  --line: #d3dbe3;
+  --fg: #111820;
+  --muted: #4f5d6b;
+  --faint: #566474;
+  --accent: #0a7a4c;
+  --accent-2: #1d5f9e;
+  --on-accent: #ffffff;
+  --glow: rgba(10, 122, 76, 0.1);
+  --grid: rgba(29, 95, 158, 0.06);
+
+  --ok: #11784b;
+  --drop: #8f5b00;
+  --frozen: #bf2f2b;
+
+  --s-decode: #7d8b99;
+  --s-prepost: #56708a;
+  --s-infer: #1d5f9e;
+  --s-track: #6f47bd;
 }

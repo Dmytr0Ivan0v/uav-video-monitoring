@@ -23,15 +23,18 @@ for (const path of PAGES) {
       expect(overflow).toBeLessThanOrEqual(0);
     });
 
-    test('has no serious accessibility violations', async ({ page }) => {
-      await page.goto(path);
-      await page.waitForLoadState('networkidle');
-      const { violations } = await new AxeBuilder({ page }).analyze();
-      const serious = violations
-        .filter((v) => v.impact === 'serious' || v.impact === 'critical')
-        .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(', ')}`);
-      expect(serious).toEqual([]);
-    });
+    for (const theme of ['dark', 'light']) {
+      test(`has no serious accessibility violations in the ${theme} theme`, async ({ page }) => {
+        await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+        await page.goto(path);
+        await page.waitForLoadState('networkidle');
+        const { violations } = await new AxeBuilder({ page }).analyze();
+        const serious = violations
+          .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+          .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(', ')}`);
+        expect(serious).toEqual([]);
+      });
+    }
   });
 }
 
@@ -46,4 +49,14 @@ test('the language switch keeps the page', async ({ page }) => {
   await page.getByRole('link', { name: 'Українська' }).click();
   await expect(page).toHaveURL(/\/uk\/lab\/navigation\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'uk');
+});
+
+test('the theme switch turns the light theme on and keeps it', async ({ page }) => {
+  await page.goto('/');
+  const button = page.getByRole('button', { name: 'Light theme' });
+  await button.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
 });

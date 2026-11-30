@@ -57,15 +57,20 @@ links.push({ label: c.source, href: PROFILE.source });
 
   .links {
     display: grid;
-    gap: 6px;
+    gap: 10px;
+    max-width: 640px;
     margin: 0;
-    padding: 0;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
     list-style: none;
   }
 
   .links li {
     display: grid;
     grid-template-columns: 150px minmax(0, 1fr);
+    align-items: center;
     gap: 12px;
     font-size: 14px;
   }
@@ -81,15 +86,20 @@ links.push({ label: c.source, href: PROFILE.source });
     overflow-wrap: anywhere;
   }
 
-  .reveal {
+  /* a pill until the click; the link that replaces it keeps the class and reads as a plain link */
+  button.reveal {
     justify-self: start;
-    padding: 0;
-    border: 0;
-    border-bottom: 1px dashed var(--accent);
-    background: none;
+    padding: 2px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel-2);
     color: var(--accent);
-    font-size: 14px;
+    font-size: 13px;
     cursor: pointer;
+  }
+
+  button.reveal:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
   }
 
   .course {

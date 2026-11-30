@@ -1,9 +1,10 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import type { Dict } from '../../i18n/en';
-  import { createScene, type NavScene } from '../../lib/navigation/scene';
+  import { createScene, type NavScene, type SceneColors } from '../../lib/navigation/scene';
   import type { NavigationDoc, VoRun } from '../../lib/navigation/types';
   import { fill } from '../../lib/format';
+  import { onThemeChange } from '../../lib/theme';
 
   interface Props {
     t: Dict['navigation'];
@@ -70,6 +71,18 @@
     return getComputedStyle(root).getPropertyValue(token).trim();
   }
 
+  function sceneColors(): SceneColors {
+    return {
+      gt: css('--fg'),
+      vo: css('--accent'),
+      degraded: css('--drop'),
+      lost: css('--frozen'),
+      error: css('--frozen'),
+      grid: css('--line'),
+      camera: css('--accent'),
+    };
+  }
+
   function pick(n: RunName): void {
     name = n;
     if (doc) scene?.showRun(doc.runs[n]);
@@ -114,26 +127,20 @@
 
   onMount(() => {
     const ro = new ResizeObserver(() => scene?.resize());
+    const stopTheme = onThemeChange(() => scene?.setColors(sceneColors()));
     (async () => {
       const r = await fetch(url('data/navigation.json'));
       if (!r.ok) throw new Error(`data/navigation.json: HTTP ${r.status}`);
       doc = (await r.json()) as NavigationDoc;
       await tick();
-      scene = createScene(canvas, doc, {
-        gt: css('--fg'),
-        vo: css('--accent'),
-        degraded: css('--drop'),
-        lost: css('--frozen'),
-        error: css('--frozen'),
-        grid: css('--line'),
-        camera: css('--accent'),
-      });
+      scene = createScene(canvas, doc, sceneColors());
       scene.showRun(doc.runs[name]);
       ro.observe(canvas);
     })().catch((e: unknown) => (error = fill(t.loadError, { error: e instanceof Error ? e.message : String(e) })));
     return () => {
       playing = false;
       ro.disconnect();
+      stopTheme();
       scene?.dispose();
     };
   });
