@@ -2,7 +2,10 @@
 export const en = {
   lang: 'en',
   langName: 'English',
+  langShort: 'en',
   site: {
+    themeLight: 'Light theme',
+    portfolio: 'All my projects',
     description: 'Detection and tracking for UAV video: stream faults, browser detector, visual odometry.',
     project: 'UAV video monitoring',
   },
@@ -130,18 +133,6 @@ export const en = {
           result: 'Without the check: {ok_in_freeze_nocheck} ok boxes from a stale picture, and IDF1 fell only {idf1_drop_rel_nocheck_pct}. With it: {frozen_detected} of {frozen_expected} frames flagged, {ok_in_freeze_check} false ok.',
           cost: 'The threshold was set on a replay, where a repeated frame differs by exactly zero; a live camera needs its own calibration. ID switches in the second after recovery stay at {switches_after_freeze}, against {switches_after_freeze_nominal} on the nominal run.',
         },
-      ],
-    },
-    notMeasured: {
-      eyebrow: 'Limits of this work',
-      title: 'What I did not measure',
-      items: [
-        'An onboard computer. TensorRT ran on a cloud T4 GPU, not on a Jetson or another board.',
-        'INT8. Only FP32 and FP16 engines were built.',
-        'A long run. I did not measure memory and latency over an hour of real stream.',
-        'A live camera for the frozen check. The threshold was set on replay.',
-        'Own flight footage or a simulator. Detection and tracking run on VisDrone clips.',
-        'Tiling (SAHI) for small objects. Fine-tuning at 1280 px, and fine-tuning together with a 1280 px input.',
       ],
     },
     contact: {

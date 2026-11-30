@@ -13,7 +13,6 @@ import Footer from './Footer.astro';
 import Header from './Header.astro';
 import Hero from './Hero.astro';
 import Labs from './Labs.astro';
-import NotMeasured from './NotMeasured.astro';
 import Reveal from './Reveal.astro';
 
 interface Props {
@@ -44,7 +43,6 @@ const name = PROFILE.name[t.lang as 'en' | 'uk'];
     <Labs {t} />
     <Engineering {t} />
     <Decisions {t} />
-    <NotMeasured {t} />
     <Contact {t} />
   </main>
   <Footer {t} />

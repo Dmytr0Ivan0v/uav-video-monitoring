@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import type { Dict } from '../../i18n/en';
   import { readColors, type Colors } from '../../lib/console/colors';
+  import { onThemeChange } from '../../lib/theme';
   import { buildReplay, stepIndexAt, type Replay } from '../../lib/console/replay';
   import type { RunId } from '../../lib/console/runs';
   import type { ClipDoc, GtBox, GtDoc, RunDoc } from '../../lib/console/types';
@@ -198,6 +199,7 @@
 
   onMount(() => {
     colors = readColors(root);
+    const stopTheme = onThemeChange(() => (colors = readColors(root)));
     (async () => {
       const gtHead = fetch(url(`data/visdrone/clip${clip.id}_gt.json`), { method: 'HEAD' });
       hasVideo = await attachVideo();
@@ -210,7 +212,10 @@
     })().catch((e: unknown) => {
       error = fill(t.loadError, { error: e instanceof Error ? e.message : String(e) });
     });
-    return () => pause();
+    return () => {
+      pause();
+      stopTheme();
+    };
   });
 </script>
 

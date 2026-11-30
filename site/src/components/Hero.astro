@@ -18,6 +18,7 @@ const h = t.home.hero;
 const vars = factVars(readPublicJson<FactsDoc>('data/facts.json'));
 const clip = readPublicJson<ClipDoc>('data/console/clip137.json');
 const base = import.meta.env.BASE_URL;
+const file = clip.media.hero.split('/').pop();
 ---
 
 <section class="hero">
@@ -38,18 +39,24 @@ const base = import.meta.env.BASE_URL;
         <a class="btn" href="#contact">{h.contact}</a>
       </div>
     </div>
-    <figure class="clip" style={`aspect-ratio: ${clip.video_size[0]} / ${clip.video_size[1]}`}>
-      <video
-        id="hero-video"
-        muted
-        loop
-        playsinline
-        preload="none"
-        poster={poster}
-        data-src={base + clip.media.hero}
-        aria-label={h.videoLabel}
-        width={clip.video_size[0]}
-        height={clip.video_size[1]}></video>
+    <figure class="clip">
+      <figcaption class="bar mono" aria-hidden="true">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span>{file}</span>
+      </figcaption>
+      <div class="screen" style={`aspect-ratio: ${clip.video_size[0]} / ${clip.video_size[1]}`}>
+        <video
+          id="hero-video"
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster={poster}
+          data-src={base + clip.media.hero}
+          aria-label={h.videoLabel}
+          width={clip.video_size[0]}
+          height={clip.video_size[1]}></video>
+      </div>
     </figure>
     <dl class="facts">
       {
@@ -126,7 +133,7 @@ const base = import.meta.env.BASE_URL;
   }
 
   .btn:hover {
-    border-color: var(--faint);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
   }
 
   .btn.primary {
@@ -135,12 +142,43 @@ const base = import.meta.env.BASE_URL;
     color: var(--on-accent);
   }
 
+  /* the clip sits in a terminal window, like the hero of the portfolio */
   .clip {
     grid-area: clip;
     margin: 0;
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border-radius: 10px;
+    background: var(--panel);
+    box-shadow:
+      0 0 0 1px var(--glow),
+      0 24px 80px -24px var(--glow);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel-2);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .lights {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .lights i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--line);
+  }
+
+  .screen {
     background: var(--panel-2);
   }
 
@@ -166,8 +204,9 @@ const base = import.meta.env.BASE_URL;
 
   dt {
     font-size: 24px;
-    font-weight: 500;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
+    color: var(--accent);
   }
 
   dd {

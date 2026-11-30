@@ -3,6 +3,9 @@
 // and the built HTML, so the browser decodes them only when the visitor clicks.
 export const PROFILE = {
   name: { en: 'Dmytro Ivanov', uk: 'Дмитро Іванов' },
+  handle: 'dmytro_ivanov',
+  portfolio: 'https://devspace.pp.ua',
+  repo: 'uav-video-monitoring',
   source: 'https://github.com/Dmytr0Ivan0v/uav-video-monitoring',
   email: 'bW9jLmxpYW1nQDY4OTEwdm9uYXZpb3J0eW1k' as string | null,
   linkedin: 'ODIyYjdiNjQwLXZvbmF2aS1vcnR5bWQvbmkvbW9jLm5pZGVrbmlsLnd3dy8vOnNwdHRo' as string | null,

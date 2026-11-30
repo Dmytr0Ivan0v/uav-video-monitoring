@@ -51,10 +51,15 @@ const parts = ['problem', 'decision', 'result', 'cost'] as const;
   }
 
   .card {
-    padding: 14px 16px;
+    padding: 18px 20px;
     border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border-radius: 10px;
     background: var(--panel);
+    transition: border-color 0.2s;
+  }
+
+  .card:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
   }
 
   h3 {

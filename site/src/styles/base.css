@@ -10,7 +10,11 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  min-height: 100vh;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--bg);
   color: var(--fg);
   font-family: var(--f-body);
   font-size: 15px;
@@ -18,7 +22,7 @@ body {
 }
 
 a {
-  color: var(--accent);
+  color: var(--accent-2);
 }
 
 h1,
@@ -26,8 +30,8 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--f-display);
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -42,6 +46,11 @@ select {
   outline-offset: 2px;
 }
 
+/* the sticky header must not cover a section opened by its anchor */
+[id] {
+  scroll-margin-top: 64px;
+}
+
 .wrap {
   max-width: var(--wrap);
   margin: 0 auto;
@@ -49,15 +58,34 @@ select {
   padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
+/* a section kicker reads as a shell comment */
 .eyebrow {
   font-family: var(--f-mono);
   font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: lowercase;
   color: var(--muted);
+}
+
+.eyebrow::before {
+  content: '# ';
+  color: var(--faint);
+}
+
+.prompt::before {
+  content: '$ ';
+  color: var(--accent);
 }
 
 .mono {
   font-family: var(--f-mono);
   font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

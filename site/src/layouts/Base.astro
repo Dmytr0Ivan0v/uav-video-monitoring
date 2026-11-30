@@ -26,7 +26,7 @@ const canonical = abs(Astro.url.pathname);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0d1217" />
+    <meta name="theme-color" content="#0a0e13" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     {canonical && <link rel="canonical" href={canonical} />}
@@ -38,6 +38,12 @@ const canonical = abs(Astro.url.pathname);
     {canonical && <meta property="og:url" content={canonical} />}
     {imageUrl && <meta property="og:image" content={imageUrl} />}
     <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    <!-- before the first paint: a stored light theme must not flash dark -->
+    <script is:inline>
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
   </head>
   <body>
     <slot />
